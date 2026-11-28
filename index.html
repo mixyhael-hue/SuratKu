@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuratKu — Pembuat Dokumen Hukum Online</title>
+  <meta name="description" content="Buat dokumen hukum dasar secara mandiri: surat kuasa, perjanjian sewa, kerja sama, pernyataan, dan utang piutang. Gratis, cepat, dan profesional." />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  { DEFAULT: '#7f1d1d', light: '#991b1b', dark: '#450a0a' },
+            gold:  { DEFAULT: '#c9a84c', light: '#e0bf6e', dark: '#a8872e' },
+          },
+          fontFamily: { sans: ['"Inter"', 'system-ui', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased">
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-navy text-white shadow-lg transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#beranda" class="flex items-center gap-2 font-bold text-xl tracking-tight">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#c9a84c"/>
+          <path d="M8 8h16v3H8V8zm0 5h16v2H8v-2zm0 5h10v2H8v-2zm0 5h8v2H8v-2z" fill="#7f1d1d"/>
+        </svg>
+        <span>Surat<span class="text-gold">Ku</span></span>
+      </a>
+      <!-- Desktop nav links -->
+      <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <li><a href="#beranda"    class="nav-link hover:text-gold transition-colors">Beranda</a></li>
+        <li><a href="#dokumen"   class="nav-link hover:text-gold transition-colors">Dokumen</a></li>
+        <li><a href="#cara-kerja" class="nav-link hover:text-gold transition-colors">Cara Kerja</a></li>
+        <li><a href="#faq"       class="nav-link hover:text-gold transition-colors">FAQ</a></li>
+        <li><a href="#kontak"    class="nav-link hover:text-gold transition-colors">Kontak</a></li>
+      </ul>
+      <!-- CTA -->
+      <a href="#dokumen" class="hidden md:inline-flex items-center gap-2 bg-gold text-navy font-semibold text-sm px-4 py-2 rounded-lg hover:bg-gold-light transition-colors">
+        Buat Dokumen
+      </a>
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="md:hidden p-2 rounded-md hover:bg-navy-light transition-colors" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-dark border-t border-white/10">
+      <ul class="flex flex-col px-4 py-3 gap-3 text-sm font-medium">
+        <li><a href="#beranda"    class="block py-1 hover:text-gold transition-colors">Beranda</a></li>
+        <li><a href="#dokumen"   class="block py-1 hover:text-gold transition-colors">Dokumen</a></li>
+        <li><a href="#cara-kerja" class="block py-1 hover:text-gold transition-colors">Cara Kerja</a></li>
+        <li><a href="#faq"       class="block py-1 hover:text-gold transition-colors">FAQ</a></li>
+        <li><a href="#kontak"    class="block py-1 hover:text-gold transition-colors">Kontak</a></li>
+        <li><a href="#dokumen" class="inline-block bg-gold text-navy font-semibold px-4 py-2 rounded-lg mt-1">Buat Dokumen</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="beranda" class="bg-gradient-to-br from-navy-dark via-navy to-navy-light text-white py-20 md:py-28 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-gold/20 text-gold text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">Platform Dokumen Hukum</span>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+        Dokumen Hukum Siap Pakai<br/><span class="text-gold">Dalam Hitungan Menit</span>
+      </h1>
+      <p class="text-red-100 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
+        SuratKu membantu Anda dan pelaku UMKM menyusun draf dokumen hukum dasar secara mandiri — tanpa biaya, tanpa registrasi. Isi formulir, pratinjau langsung, cetak atau simpan sebagai PDF.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#dokumen" class="inline-flex items-center justify-center gap-2 bg-gold text-navy font-bold px-8 py-4 rounded-xl text-base shadow-lg hover:bg-gold-light transition-all duration-200 hover:-translate-y-0.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Mulai Buat Dokumen
+        </a>
+        <a href="#cara-kerja" class="inline-flex items-center justify-center gap-2 border border-white/40 text-white font-semibold px-8 py-4 rounded-xl text-base hover:bg-white/10 transition-all duration-200">
+          Pelajari Cara Kerja
+        </a>
+      </div>
+      <!-- Stats -->
+      <div class="mt-14 grid grid-cols-3 gap-6 max-w-lg mx-auto">
+        <div class="text-center"><div class="text-3xl font-extrabold text-gold">5</div><div class="text-xs text-red-200 mt-1">Jenis Dokumen</div></div>
+        <div class="text-center border-x border-white/20"><div class="text-3xl font-extrabold text-gold">100%</div><div class="text-xs text-red-200 mt-1">Gratis</div></div>
+        <div class="text-center"><div class="text-3xl font-extrabold text-gold">&lt;5 mnt</div><div class="text-xs text-red-200 mt-1">Waktu Pengisian</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PILIHAN DOKUMEN ===== -->
+  <section id="dokumen" class="py-16 md:py-20 px-4 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-3">Pilih Jenis Dokumen</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Pilih dokumen yang ingin Anda buat. Semua template ditulis dalam bahasa hukum Indonesia yang baku.</p>
+      </div>
+      <div id="doc-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WIZARD + PREVIEW ===== -->
+  <section id="wizard-section" class="hidden py-16 px-4 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <!-- Back button & doc title -->
+      <div class="flex items-center gap-3 mb-8">
+        <button id="btn-back-to-docs" class="p-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors text-gray-500 hover:text-navy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div>
+          <span class="text-xs text-gray-400 uppercase tracking-wider font-medium">Sedang membuat</span>
+          <h2 id="wizard-title" class="text-2xl font-bold text-navy"></h2>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mb-8">
+        <div id="step-indicators" class="flex items-center gap-0 mb-3"><!-- Injected by JS --></div>
+        <div class="w-full bg-gray-200 rounded-full h-1.5">
+          <div id="progress-bar" class="bg-gold h-1.5 rounded-full transition-all duration-500" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Form + Preview layout -->
+      <div class="flex flex-col lg:flex-row gap-8">
+
+        <!-- FORM PANEL -->
+        <div class="lg:w-1/2 xl:w-5/12">
+          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8">
+            <form id="wizard-form" novalidate>
+              <div id="form-steps"><!-- Steps injected by JS --></div>
+              <!-- Navigation buttons -->
+              <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-100">
+                <button type="button" id="btn-prev" class="hidden items-center gap-2 text-sm font-semibold text-gray-500 hover:text-navy transition-colors px-4 py-2 rounded-lg border border-gray-200 hover:border-navy">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Sebelumnya
+                </button>
+                <div class="flex-1"></div>
+                <button type="button" id="btn-next" class="inline-flex items-center gap-2 bg-navy text-white font-semibold text-sm px-6 py-2.5 rounded-lg hover:bg-navy-light transition-colors shadow-sm">
+                  Selanjutnya <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <button type="button" id="btn-finish" class="hidden items-center gap-2 bg-gold text-navy font-bold text-sm px-6 py-2.5 rounded-lg hover:bg-gold-light transition-colors shadow-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Selesai & Lihat Dokumen
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="mt-4 flex gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800">
+            <svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <p><strong>Disclaimer:</strong> Dokumen yang dihasilkan hanyalah <em>draf umum</em> dan belum tentu sesuai dengan kebutuhan hukum spesifik Anda. Sebaiknya ditinjau oleh <strong>advokat atau notaris</strong> sebelum digunakan secara resmi.</p>
+          </div>
+        </div>
+
+        <!-- PREVIEW PANEL -->
+        <div class="lg:w-1/2 xl:w-7/12">
+          <div class="sticky top-20">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-navy text-sm uppercase tracking-wider">Pratinjau Dokumen</h3>
+              <div class="flex gap-2">
+                <button id="btn-copy" class="inline-flex items-center gap-1.5 text-xs font-semibold border border-gray-200 text-gray-600 hover:text-navy hover:border-navy px-3 py-1.5 rounded-lg transition-colors">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Salin Teks
+                </button>
+                <button id="btn-print" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-navy text-white px-3 py-1.5 rounded-lg hover:bg-navy-light transition-colors">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Cetak / PDF
+                </button>
+              </div>
+            </div>
+            <div id="preview-container" class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+              <div id="document-preview" class="p-8 md:p-10 min-h-96 text-sm leading-relaxed text-gray-700 font-serif">
+                <div class="text-center text-gray-300 py-16">
+                  <svg class="mx-auto mb-4" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <p class="text-sm">Isi formulir untuk melihat pratinjau dokumen</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400 mt-2 text-center">Pratinjau diperbarui otomatis saat Anda mengisi formulir</p>
+          </div>
+        </div>
+
+      </div><!-- end flex -->
+    </div>
+  </section>
+
+  <!-- ===== CARA KERJA ===== -->
+  <section id="cara-kerja" class="py-16 md:py-20 px-4 bg-navy text-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Cara Kerja SuratKu</h2>
+        <p class="text-red-200 max-w-xl mx-auto">Tiga langkah mudah untuk mendapatkan dokumen hukum siap pakai.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="relative text-center bg-white/5 rounded-2xl p-8 border border-white/10">
+          <div class="w-14 h-14 bg-gold rounded-full flex items-center justify-center mx-auto mb-5 text-navy font-extrabold text-xl">1</div>
+          <h3 class="font-bold text-lg mb-2">Pilih Jenis Dokumen</h3>
+          <p class="text-red-200 text-sm">Pilih dari 5 jenis dokumen hukum yang tersedia sesuai kebutuhan Anda.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="relative text-center bg-white/5 rounded-2xl p-8 border border-white/10">
+          <div class="w-14 h-14 bg-gold rounded-full flex items-center justify-center mx-auto mb-5 text-navy font-extrabold text-xl">2</div>
+          <h3 class="font-bold text-lg mb-2">Isi Formulir Langkah demi Langkah</h3>
+          <p class="text-red-200 text-sm">Ikuti panduan wizard bertahap. Pratinjau dokumen berubah langsung saat Anda mengetik.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="relative text-center bg-white/5 rounded-2xl p-8 border border-white/10">
+          <div class="w-14 h-14 bg-gold rounded-full flex items-center justify-center mx-auto mb-5 text-navy font-extrabold text-xl">3</div>
+          <h3 class="font-bold text-lg mb-2">Unduh atau Cetak Dokumen</h3>
+          <p class="text-red-200 text-sm">Cetak langsung atau simpan sebagai PDF. Bagikan ke pihak lain atau tinjau bersama advokat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="py-16 md:py-20 px-4 bg-gray-50">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-3">Pertanyaan Umum</h2>
+        <p class="text-gray-500">Jawaban atas pertanyaan yang sering ditanyakan.</p>
+      </div>
+      <div id="faq-list" class="space-y-3"><!-- FAQ injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAK ===== -->
+  <section id="kontak" class="py-16 md:py-20 px-4 bg-white">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-navy mb-3">Hubungi Kami</h2>
+      <p class="text-gray-500 mb-10">Ada pertanyaan atau masukan? Kami senang mendengar dari Anda.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="w-12 h-12 bg-navy/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h4 class="font-semibold text-navy mb-1">Email</h4>
+          <p class="text-sm text-gray-500">halo@suratku.id</p>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="w-12 h-12 bg-navy/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h4 class="font-semibold text-navy mb-1">WhatsApp</h4>
+          <p class="text-sm text-gray-500">+62 812-3456-7890</p>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="w-12 h-12 bg-navy/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4 class="font-semibold text-navy mb-1">Jam Layanan</h4>
+          <p class="text-sm text-gray-500">Senin–Jumat, 09.00–17.00 WIB</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-navy-dark text-white py-10 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2 font-bold text-xl mb-2">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="#c9a84c"/><path d="M8 8h16v3H8V8zm0 5h16v2H8v-2zm0 5h10v2H8v-2zm0 5h8v2H8v-2z" fill="#7f1d1d"/></svg>
+            Surat<span class="text-gold">Ku</span>
+          </div>
+          <p class="text-red-200 text-sm max-w-xs">Platform draf dokumen hukum dasar untuk masyarakat dan pelaku UMKM Indonesia.</p>
+        </div>
+        <div class="text-center text-xs text-red-200">
+          <p>&copy; 2025 SuratKu. Seluruh dokumen yang dihasilkan adalah draf umum.</p>
+          <p class="mt-1">Bukan pengganti konsultasi hukum profesional.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="bg-gray-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg flex items-center gap-3">
+      <svg id="toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toast-msg">Berhasil disalin!</span>
+    </div>
+  </div>
+
+  <!-- ===== ASISTEN DARURAT (Chat Widget) ===== -->
+
+  <!-- Floating toggle button -->
+  <button
+    id="chat-fab"
+    aria-label="Buka Asisten SuratKu"
+    title="Asisten SuratKu"
+    class="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold"
+    style="background:#7f1d1d"
+  >
+    <!-- Chat icon (shown when closed) -->
+    <svg id="chat-fab-icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <!-- Close icon (shown when open) -->
+    <svg id="chat-fab-icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+    <!-- Notification badge -->
+    <span id="chat-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-gold rounded-full text-navy text-xs font-bold flex items-center justify-center shadow">1</span>
+  </button>
+
+  <!-- Chat panel -->
+  <div
+    id="chat-panel"
+    class="hidden fixed bottom-24 left-6 z-50 w-80 sm:w-96 flex flex-col rounded-2xl shadow-2xl overflow-hidden"
+    style="max-height:520px; border:1.5px solid #e5e7eb"
+    role="dialog"
+    aria-label="Asisten Darurat SuratKu"
+    aria-modal="false"
+  >
+    <!-- Header -->
+    <div class="flex items-center gap-3 px-4 py-3 shrink-0" style="background:#7f1d1d">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background:#991b1b">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-white text-sm leading-none">Asisten SuratKu</p>
+        <p class="text-xs mt-0.5" style="color:#c9a84c">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-green-400 mr-1 align-middle"></span>Online — siap membantu
+        </p>
+      </div>
+      <button id="chat-clear-btn" title="Hapus riwayat percakapan" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="Hapus riwayat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Quick suggestions (shown before first user message) -->
+    <div id="chat-suggestions" class="shrink-0 px-3 pt-3 pb-2 flex flex-wrap gap-2" style="background:#f7f8fa;border-bottom:1px solid #e5e7eb">
+      <p class="w-full text-xs font-semibold text-gray-400 mb-1">Pertanyaan cepat:</p>
+      <button class="chat-suggest text-xs bg-white border border-gray-200 text-navy px-2.5 py-1.5 rounded-full hover:border-navy hover:bg-navy hover:text-white transition-all">Apa itu surat kuasa?</button>
+      <button class="chat-suggest text-xs bg-white border border-gray-200 text-navy px-2.5 py-1.5 rounded-full hover:border-navy hover:bg-navy hover:text-white transition-all">Cara buat dokumen PDF?</button>
+      <button class="chat-suggest text-xs bg-white border border-gray-200 text-navy px-2.5 py-1.5 rounded-full hover:border-navy hover:bg-navy hover:text-white transition-all">Apakah dokumen sah?</button>
+      <button class="chat-suggest text-xs bg-white border border-gray-200 text-navy px-2.5 py-1.5 rounded-full hover:border-navy hover:bg-navy hover:text-white transition-all">Butuh notaris?</button>
+      <button class="chat-suggest text-xs bg-white border border-gray-200 text-navy px-2.5 py-1.5 rounded-full hover:border-navy hover:bg-navy hover:text-white transition-all">Data tersimpan di mana?</button>
+    </div>
+
+    <!-- Messages container -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3" style="background:#f7f8fa; min-height:200px">
+      <!-- Messages injected by JS -->
+    </div>
+
+    <!-- Input area -->
+    <div class="shrink-0 flex gap-2 px-3 py-3 border-t" style="background:#fff;border-color:#e5e7eb">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Ketik pertanyaan Anda…"
+        maxlength="300"
+        autocomplete="off"
+        class="flex-1 text-sm border border-gray-200 rounded-xl px-3 py-2 outline-none transition-all"
+        style="font-family:inherit"
+        aria-label="Pesan ke asisten"
+      />
+      <button
+        id="chat-send"
+        aria-label="Kirim pesan"
+        class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all hover:scale-105"
+        style="background:#7f1d1d"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
